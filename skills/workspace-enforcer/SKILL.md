@@ -109,13 +109,5 @@ Activate this skill at the start of any software engineering, scripting, debuggi
     - **Segment by Functionality Under `scripts/`:** Avoid monolithic scripts; divide production logic into cohesive, single-responsibility, sequentially numbered modules under `scripts/` (e.g., `scripts/config.py` for centralized paths/constants, followed by `scripts/01_<stage>.py`, `scripts/02_<stage>.py`, ..., `scripts/0N_<stage>.py`), paired with matching unit/integration suites in `tests/test_00_config.py`, `tests/test_01_<stage>.py`, ..., so every stage remains independently executable, cacheable, and testable.
     - **Aggregate via Root `main.py` Orchestrator:** Provide a single canonical root entry point (`main.py`) that aggregates and chains the segmented modules in `scripts/`, supports selective stage execution (e.g., `--step`, `--from-step`, `--to-step`, `--force`), preserves strict CLI flag parity with every underlying step script, and is verified by `tests/test_main.py`.
 
-18. **RESEARCH, ASSIGNMENT & REPORT WORKSPACE BOOTSTRAP (`main.tex` & `.gitignore`)**
-    - Whenever creating a new work directory for research, assignments, or reports, immediately bootstrap the directory with two files:
-        - `main.tex`: the primary LaTeX manuscript entry point.
-        - `.gitignore`: an allowlist-only ignore file that ignores everything except `main.tex` and `references.bib`:
-
-          ```gitignore
-          *
-          !main.tex
-          !references.bib
-          ```
+18. **RESEARCH, ASSIGNMENT & REPORT WORKSPACE BOOTSTRAP (LaTeX)**
+    - When creating a new LaTeX directory, follow Section 9 of [`latex.md`](../code-maintainability-formatter/references/latex.md).

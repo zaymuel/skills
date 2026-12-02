@@ -37,7 +37,7 @@ Dedicated language reference guides live in `skills/code-maintainability-formatt
 * 📝 **[LaTeX (`references/latex.md`)](../skills/code-maintainability-formatter/references/latex.md)**: Targets `latexindent` and `chktex` compliance:
   * `\texorpdfstring{<math>}{<plain-text>}` in all section/heading titles containing math (`$...$`) to eliminate `hyperref` PDF bookmark warnings.
   * Non-breaking space ties (`~`) between cross-reference labels and numbers (`Figure~3`, `Section~\ref{...}`) and between numbers and units (`3.5~mm`).
-  * Preamble hygiene (`footmisc` before `hyperref`, single-load package discipline, `\graphicspath`, `biblatex` + `biber`, IDE `% !TEX` / `% !BIB` magic directives, custom `.cls`/`.sty` inspection before adding packages, `\makecell` stacked table headers, and metadata macro isolation).
+  * Preamble hygiene (`footmisc` before `hyperref`, single-load package discipline, `\graphicspath`, `biblatex` + `biber`, IDE `% !TEX` / `% !BIB` magic directives, custom `.cls`/`.sty` inspection before adding packages, `\makecell` stacked table headers, metadata macro isolation, and research/report workspace bootstrapping with `main.tex` + allowlist `.gitignore`).
 * 🌐 **Multi-Language Defaults**: Applies canonical formatters and linters across JS/TS (`prettier`/`eslint`), Go (`gofmt`/`golangci-lint`), Rust (`rustfmt`/`clippy`), C/C++ (`clang-format`), and Java/Kotlin (`google-java-format`/`ktlint`).
 
 ### 3. High-Signal "Why", "What" & Guardrail Commenting

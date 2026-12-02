@@ -34,17 +34,18 @@
 
 ## 6. Package Load Ordering & Preamble Hygiene
 
+- **IDE Magic Directives & Build Synchronization:** Place explicit magic comments on lines 1-2 of the root `.tex` file declaring the target engine (`% !TEX program = pdflatex | xelatex | lualatex`) and bibliography backend (`% !BIB program = biber | bibtex`), and synchronize `latexmkrc` when used, so IDEs and build runners invoke the exact toolchain required by the preamble rather than falling back to mismatched defaults or producing empty `.bbl` files. Always inspect the preamble to match `% !BIB program` to the actual backend: use `biber` for `biblatex` (default or `backend=biber`), and `bibtex` for `biblatex` with `backend=bibtex`, `natbib`, or legacy `\bibliography{...}`.
 - **`footmisc` Before `hyperref`:** Always load `\usepackage{footmisc}` **strictly before** `\usepackage[colorlinks=true]{hyperref}`; loading `footmisc` after `hyperref` breaks footnote hyperlink anchors.
 - **Single-Load Discipline:** Load each package (such as `\usepackage{titlesec}`) only once in the preamble, grouping all `\titleformat{\section}` and `\titleformat{\subsection}` customizations beneath that single import.
 - **Relative Graphics Root (`\graphicspath`):** Configure `\graphicspath{ {./images/} }` in the preamble so `\includegraphics{filename}` calls remain clean and relative without repeating directory prefixes.
 - **Modern Bibliography (`biblatex` + `biber`):** Prefer `\usepackage[backend=biber, style=numeric, sorting=none]{biblatex}` with `\addbibresource{references.bib}` over legacy BibTeX.
-- **IDE Magic Directives & Build Synchronization:** Place explicit magic comments on lines 1-2 of the root `.tex` file declaring the target engine (`% !TEX program = pdflatex | xelatex | lualatex`) and bibliography backend (`% !BIB program = biber | bibtex`), and synchronize `latexmkrc` when used, so IDEs and build runners invoke the exact toolchain required by the preamble rather than falling back to mismatched defaults or producing empty `.bbl` files.
 - **Inspect Custom Classes (`.cls` / `.sty`) Before Adding Packages:** Before adding `\usepackage{...}` to a manuscript using a custom journal, conference, or institutional `.cls` or `.sty` template, inspect the class file first to check which packages, font stacks, and macros it already loads. This prevents duplicate imports, package option clashes (`Option clash for package ...`), and symbol redefinition errors (such as loading `amssymb` when the class already loads `newtxmath`, which redefines `\Bbbk`).
 
 ## 7. Mathematical, Physics & Solution Environments
 
 - **Canonical Math & Physics Packages:** Use `amsmath, amsthm, amssymb`, `bm` (with `\DeclareRobustCommand{\uvec}[1]` for bold hat unit vectors `\bm{\hat{\mathbf{#1}}}`), `\usepackage[arrowdel]{physics}` (for differentials `\dd`, derivatives `\dv`, and vector calculus operators), `siunitx`, and `cancel`.
 - **Exercise / Report Solution Environments:** Define dedicated `resposta` and `resolucao` environments backed by `amsthm`'s `proof` environment with a filled black square QED symbol (`\renewcommand\qedsymbol{$\blacksquare$}`).
+- **Multiplication Operator (`\cdot`, Never `*`):** Use `\cdot` (or `\times` for cross products, dimensions, and scientific notation) for multiplication in LaTeX math mode (e.g., `$V \cdot C$` rather than `$V*C$`), even when transcribing ASCII-style source documents; reserve `*` strictly for convolution or conjugate/superscript notation.
 
 ## 8. Table Formatting & Stacked Column Headers (`\makecell`)
 
@@ -54,4 +55,18 @@
 
   ```latex
   \makecell[l]{\textbf{Variável}\\(unidade / transformação)} & \makecell{\textbf{Tratados}\\($N=195$)} & \makecell{\textbf{Diferença}\\($t$-test)} \\
+  ```
+
+
+## 9. Research, Assignment & Report Workspace Bootstrap (`main.tex` & `.gitignore`)
+
+Whenever creating a new work directory for research, assignments, or reports using LaTeX, immediately bootstrap the directory with two files:
+
+- **`main.tex`:** Primary LaTeX manuscript entry point, starting on lines 1–2 with IDE magic directives (see [Section 6](#6-package-load-ordering--preamble-hygiene)).
+- **`.gitignore`:** An allowlist-only ignore file that ignores all build artifacts except `main.tex` and `references.bib`:
+
+  ```gitignore
+  *
+  !main.tex
+  !references.bib
   ```
