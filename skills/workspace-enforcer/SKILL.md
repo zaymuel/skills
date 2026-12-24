@@ -77,8 +77,9 @@ Activate this skill at the start of any software engineering, scripting, debuggi
 11. **MANDATORY FAILURE LOGGING & RULE DISTILLATION LOOP (`stumble-learning` skill)**
     - Whenever a command execution fails, an unexpected exception/import error occurs, or the user points out a recurring mistake, trigger the `stumble-learning` skill to ask to bootstrap (or log sanitized summaries with exact locations in) `docs/agents/errors.md`, analyze structural patterns, and propose verified preventive rules for user-approved updates to `AGENTS.md` or global rules.
 
-12. **LATEX SECTION TITLES WITH MATH (`\texorpdfstring`)**
-    - In `.tex` headings (`\section`, `\subsection`, etc.), always wrap `$...$` in `\texorpdfstring{<TeX math>}{<plain-text>}` per [`code-maintainability-formatter/references/latex.md`](../code-maintainability-formatter/references/latex.md).
+12. **CODE OWNERSHIP & LANGUAGE-SPECIFIC STANDARDS (`code-maintainability-formatter` skill)**
+    - Treat the repository as a long-lived codebase you own: keep code clean, modular, and organized for future maintainability, and use current idioms for the target language/runtime version.
+    - When authoring or refactoring code or `.tex` manuscripts, load [`code-maintainability-formatter`](../code-maintainability-formatter/SKILL.md) and its matching language reference (`references/python.md`, `references/latex.md`, etc.) for language-specific linting, formatting, and syntax rules.
 
 13. **FRESH DISK READ & AUTHOR VOICE PRESERVATION (NO EM-DASHES)**
     - Always re-read source Markdown, LaTeX, or text files from disk immediately before merging, refactoring, or converting them into another document so recent user edits are never lost to stale context memory.

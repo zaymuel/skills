@@ -12,7 +12,7 @@ metadata:
 
 ## Summary
 
-Guides the agent to write code that natively conforms to strict formatting and linting standards from the very first draft (specifically thinking in `autopep8` and PEP 8 rules for Python, and canonical formatter/linter conventions for other languages), combined with documentation-driven development and rich "why" and "what" commenting so human developers and AI agents can maintain the codebase safely.
+Guides the agent to treat the codebase with **code ownership** ("the code is yours: keep it clean, modular, and organized so future work is fast and safe"), use **modern, idiomatic techniques for the target language/runtime version**, write code that natively conforms to strict formatting and linting standards from the very first draft, and pair it with documentation-driven development and rich "why" and "what" commenting for long-term human and AI maintainability.
 
 ## When to Use
 
@@ -22,6 +22,11 @@ Guides the agent to write code that natively conforms to strict formatting and l
 - The user asks to implement features drawing on project or library documentation.
 
 ## Steps
+
+### 0. Own the Codebase for Future Maintainability
+
+1. **Software Factory / Code Ownership Mindset:** Treat the repository as your own long-lived codebase: keep modules clean, cohesive, well-named, and organized to make *your* future work (and human review) easier. Avoid quick hacks, copy-pasted blocks, or sprawling functions that create technical debt for later turns. Keep things tidy and well-documented.
+2. **Use Current Idioms for the Target Language & Runtime:** Always write modern, idiomatic constructs appropriate for the project's declared language/runtime version (check `pyproject.toml`, `package.json`, `Cargo.toml`, `go.mod`, or preamble). Never carry over deprecated patterns from obsolete major versions (for example, Python 2 idioms in Python 3, legacy ES5 `var`/callbacks in modern TypeScript, or obsolete LaTeX packages).
 
 ### 1. Draw on Documentation First
 
