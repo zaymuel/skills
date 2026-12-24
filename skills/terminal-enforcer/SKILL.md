@@ -22,9 +22,9 @@ Activate this skill before invoking any terminal command (`run_command`) across 
 2. **READ-ONLY GIT INSPECTION**
     - Use read-only Git inspection commands freely (all support optional `git --no-pager` or `git -P` right after `git` to avoid interactive pager hangs, and require balanced quotes around paths):
         - `git status` (`--porcelain`, `--short`, `-s`, `-sb`, `-u`, `-uno`, `-uall`, `--untracked-files`, `--ignored`, optional relative paths)
-        - `git log` (`--oneline`, `--stat`, `--name-only`, `--name-status`, `--graph`, `--decorate`, `--all`, `-n <N>`, `--date=...`, `--since=...`, `--until=...`, `--author=...`, `--format="..."`, `-S`/`-G`, and `rev1..rev2` commit/tag ranges such as `HEAD..upstream/main` or `v1.0.0..v1.2.0`—range endpoints must start with `[a-zA-Z0-9_]`, never `-`)
+        - `git log` (`--oneline`, `--stat`, `--name-only`, `--name-status`, `--graph`, `--decorate`, `--all`, `-p`, `--patch`, `-n <N>`, `--date=...`, `--since=...`, `--until=...`, `--author=...`, `--format="..."`, `-S`/`-G`, and `rev1..rev2` commit/tag ranges such as `HEAD..upstream/main` or `v1.0.0..v1.2.0`—range endpoints must start with `[a-zA-Z0-9_]`, never `-`)
         - `git diff` (`--staged`, `--cached`, `--stat`, `--numstat`, `--shortstat`, `--name-only`, `--name-status`, `--word-diff`, `-U<N>`, `rev1..rev2` ranges including dotted tags like `v1.0.0..v1.2.0`, `--`, and relative paths)
-        - `git show` (permitting `-C` strictly before `show` for safe relative paths without upward traversal or absolute paths, plus `--stat`, `--name-only`, `--name-status`, `--oneline`, `--patch`)
+        - `git show` (permitting `-C` strictly before `show` for safe relative paths without upward traversal or absolute paths, plus `--stat`, `--name-only`, `--name-status`, `--oneline`, `-p`, `--patch`)
         - `git blame` (`-L <start>,<end>`, `-- <relative_path>`)
         - `git branch` (`-a`, `-r`, `-v`, `-vv`, `--list`, `--show-current`)
         - `git tag` (bare `git tag` or strictly with `-l` / `--list` before any pattern—never `git tag <name>`)
