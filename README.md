@@ -3,7 +3,7 @@
 [![skills.sh](https://skills.sh/b/zaymuel/skills)](https://skills.sh/zaymuel/skills)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A general-use collection of modular AI agent skills (`SKILL.md`) that work across **Claude Code**, **OpenAI Codex**, **Gemini CLI**, **Google Antigravity**, **Cursor**, and any compatible coding agent. 🚀
+A general-use collection of modular AI agent skills (`SKILL.md`) and global instructions ([`templates/AGENTS.md`](templates/AGENTS.md)) that work across **Claude Code**, **OpenAI Codex**, **Gemini CLI**, **Google Antigravity**, **Cursor**, and any compatible coding agent. 🚀
 
 ## 📑 Contents
 
@@ -63,9 +63,15 @@ npx skills@latest add zaymuel/skills
 
 🎯 To pick only specific skills to install, browse [skills.sh/zaymuel/skills](https://www.skills.sh/zaymuel/skills).
 
-
 > [!TIP]
 > If `npx skills` doesn't work in your environment, try the direct agent prompt, copy-and-paste selected skills, or the per-agent setup guide on the [installation guide](docs/INSTALL.md). It also covers the `SessionStart` update-check hook setup (including Codex `/hooks` approval).
+
+### 🧭 Global Agent Configuration Template ([`templates/AGENTS.md`](templates/AGENTS.md))
+
+Pair these skills with the ready-to-use global router and invariants in [`templates/AGENTS.md`](templates/AGENTS.md):
+
+* **How it works (plain English):** See [docs](docs/skill-authoring.md#-how-it-works-plain-english).
+* **Install:** Target paths and copy commands for Claude Code, Codex, Gemini CLI, and Google Antigravity ([installation guide](docs/INSTALL.md#-global-agent-configuration-template-templatesagentsmd)).
 
 ---
 
@@ -105,6 +111,7 @@ zaymuel/skills/
 ├── hooks.json                                      <-- Antigravity SessionStart update-check hook
 ├── hooks/                                          <-- Claude Code SessionStart update-check hook
 ├── scripts/                                        <-- Version sync & update-check helper scripts
+├── templates/                                      <-- Reusable global AGENTS.md configuration template
 ├── docs/                                           <-- Per-skill documentation & architecture guides
 └── skills/
     └── <skill-name>/

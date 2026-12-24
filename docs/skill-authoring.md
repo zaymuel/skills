@@ -6,7 +6,7 @@
 | 📄 | [Skill Specification (`SKILL.md`)](../skills/skill-authoring/SKILL.md) |
 | 🙏 | [Credits & Attribution (`CREDITS.md`)](../skills/skill-authoring/CREDITS.md) |
 
-A practical design guide for writing lean, high-signal AI agent skills (`SKILL.md`), global routers (`AGENTS.md` / `GEMINI.md`), and language references so agents follow rules reliably without drowning in prompt bloat.
+A practical design guide for writing lean, high-signal AI agent skills (`SKILL.md`), global routers (`AGENTS.md` / `GEMINI.md` / `CLAUDE.md`), and language references so agents follow rules reliably without drowning in prompt bloat.
 
 ---
 

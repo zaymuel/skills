@@ -9,9 +9,10 @@
 | 🤖 | [Claude Code](#-claude-code) |
 | 🧠 | [OpenAI Codex (Codex CLI)](#-openai-codex-codex-cli) |
 | 💎 | [Gemini CLI & Google Antigravity](#-gemini-cli--google-antigravity) |
+| 🧭 | [Global Agent Configuration Template (`templates/AGENTS.md`)](#-global-agent-configuration-template-templatesagentsmd) |
 | 🔄 | [Automatic Update-Check Hooks](#-automatic-update-check-hooks) |
 
-Detailed setup instructions for installing via `npx skills`, direct agent prompts, selective copy-and-paste, or per-agent plugin marketplaces, plus the bundled `SessionStart` update-check hooks.
+Detailed setup instructions for installing via `npx skills`, direct agent prompts, selective copy-and-paste, per-agent plugin marketplaces, the global router template (`templates/AGENTS.md`), and the bundled `SessionStart` update-check hooks.
 
 ---
 
@@ -124,6 +125,36 @@ Clone directly into your user plugins directory (`~/.gemini/config/plugins/zaymu
 
 ```powershell
 git clone https://github.com/zaymuel/skills.git "C:\Users\username\.gemini\config\plugins\zaymuel-skills"
+```
+
+---
+
+## 🧭 Global Agent Configuration Template (`templates/AGENTS.md`)
+
+Pair the skills in this repository with the ready-to-use global router and invariants in [`templates/AGENTS.md`](../templates/AGENTS.md). Copy it to your agent's global configuration path:
+
+> [!TIP]
+> On Windows, replace `username` with your actual Windows username, or use `%USERPROFILE%` (in File Explorer / `Win + R`) and `$HOME` (in PowerShell) to open `C:\Users\<your_username>` directly.
+
+| Agent | Global Config Path (macOS / Linux) | Global Config Path (Windows) |
+| :--- | :--- | :--- |
+| **Claude Code** | `~/.claude/CLAUDE.md` | `C:\Users\username\.claude\CLAUDE.md` |
+| **OpenAI Codex** | `~/.codex/AGENTS.md` | `C:\Users\username\.codex\AGENTS.md` |
+| **Gemini CLI / Google Antigravity** | `~/.gemini/GEMINI.md` | `C:\Users\username\.gemini\GEMINI.md` |
+
+**Quick Copy (macOS / Linux):**
+
+```bash
+# Example for Claude Code (swap target path for Codex or Gemini CLI)
+mkdir -p ~/.claude
+cp templates/AGENTS.md ~/.claude/CLAUDE.md
+```
+
+**Quick Copy (Windows PowerShell: uses `$HOME` automatically, or replace `username` manually):**
+
+```powershell
+# Example for Gemini CLI / Google Antigravity
+Copy-Item "templates\AGENTS.md" "$HOME\.gemini\GEMINI.md"
 ```
 
 ---

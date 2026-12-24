@@ -53,6 +53,7 @@
     "hooks/",
     "scripts/",
     "docs/",
-    "skills/"
+    "skills/",
+    "templates/"
   ]
 }
