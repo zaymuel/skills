@@ -26,7 +26,7 @@ Format a round like so:
 ➡️ <your recommended answer>
 ```
 
-Word each question so "yes" accepts your recommended answer.
+Word each question so "yes" accepts your recommended answer. Write questions in plain, everyday language using a concrete scenario rather than stacking multiple technical mechanics or jargon into one dense sentence, and parenthesize inline `or`/`and` sub-clauses like `(per page or record ID)` in long sentences to isolate their scope and prevent binding ambiguity.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 

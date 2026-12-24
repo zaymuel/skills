@@ -28,6 +28,7 @@ Activate this skill at the start of any software engineering, scripting, debuggi
     - Write, modify, compile, and execute code exclusively within the active project working directory so all artifacts remain visible to the user.
     - Never create or execute files inside hidden agent state folders, system temp directories (`/tmp`, `%TEMP%`), or external user directories (such as `~/.gemini/` or `C:\.gemini\`).
     - Always use relative paths or dynamic path resolution instead of hardcoded absolute paths.
+    - **No `file:///` Links in Tracked Docs**: Never write `file:///` absolute URLs (which leak personal machine paths) inside tracked repository Markdown files (`docs/`, ADRs, `README.md`, `TODO.md`). Always use relative Markdown links inside repo files (e.g., `[spec.md](spec.md)` or `[spec.md](../docs/spec.md)`), reserving `file:///` links strictly for chat replies.
     - **Mandatory Path Anonymization**: Never hardcode personal user profile paths (`C:\Users\<actual_user>\...` or `/home/<actual_user>/...`) in tests, docs, or code. Use generic placeholders (`C:\Users\username\...` or `/home/username/...`).
     - **Configuration Isolation**: Isolate machine-specific roots and environment variables into untracked config files (`.env`, `settings.local.json`) rather than source or test files.
     - **`.gitignore` Privacy**: Keep tracked `.gitignore` files strictly scoped to generic project artifacts; place personal folders, user-identifying names, or machine-specific exclusions in `~/.gitignore_global` or `.git/info/exclude`.
@@ -45,11 +46,11 @@ Activate this skill at the start of any software engineering, scripting, debuggi
         - **Changes Grouped by Logical Change**: Organize affected files by *what changed* rather than listing every file with separate per-file summaries:
             - **Level 1 (`*`):** Short title of the logical change or category (e.g., `Fix the inbound/outbound separation in GTFS`, `Use per-stop int offsets + kinematic model`).
             - **Level 2 (`  *`, 2-space indented):** Clickable Markdown links to all files touched by that change (including `#L<start>-L<end>` line ranges for edited files). A file may appear under multiple logical changes when it participates in more than one change.
-    - Strictly forbid quoting, blockquoting, or echoing any file contents, sections, lists, or code snippets, keeping all in-depth details strictly inside the file, to avoid redundancy and token bloat.
+    - Never quote, echo, or repeat details just written to disk; point to the file link and let the user ask for detail, adding at most a brief TL;DR when there is margin for questions. The goal is to save tokens and spare the user from reading redundant output.
 
 6. **CANONICAL ENTRY POINTS & MODULAR SHELL COMMANDS**
     - Never create temporary wrapper scripts to run pipeline steps or tests that are already supported by existing CLI entry points (`main.py`, `pytest`, package scripts). Use native CLI flags under user authorization.
-    - Keep Git and PowerShell commands strictly separate: never combine `git` commands and PowerShell cmdlets on the same command line via pipes (`|`) or command separators (`;`, `&&`, `||`), and never use unquoted parenthesized subqueries or property wrappers (`(Get-Content ...)` or `(...).Lines`). Issue separate standalone `run_command` tool calls (in parallel when batching) or use native file-reading tools instead.
+    - Keep shell tools strictly separate and simplify blocked constructs per [`terminal-enforcer`](../terminal-enforcer/SKILL.md): never mix different CLIs/tools (such as `git`, PowerShell, `gh`, `conda`, or `python`) on the same line or chain commands with `;`/`&&`/`||` (issue parallel `run_command` calls instead), never use `{ $_ }` scriptblocks (use `-Filter` or `Where-Object Property -like ...`), never use unquoted `()` wrappers/subqueries (`(...).Lines` or `(Get-Content ...)`), and never start quoted regexes with `/`, `\b`, or `\w` (`"Services/|App/"`, `"-agnostic|\bagnostic\b"`).
 
 7. **TODO-FIRST TASK TRACKING**
     - Record every task or bugfix in the root `TODO.md` file (creating it if absent) before modifying code.

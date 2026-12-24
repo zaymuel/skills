@@ -13,5 +13,5 @@ conda-meta/
 *.tmp
 
 # Local scratch folders
-Python-drafts/
+drafts/
 .vscode/
