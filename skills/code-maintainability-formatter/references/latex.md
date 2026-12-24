@@ -3,6 +3,10 @@
 ## 1. Canonical Tooling
 
 - **Formatter & Linter:** Follow `latexindent` indentation conventions and `chktex` linting rules.
+- **Auto-Approved Build Commands:** When compiling manuscripts in the current working directory, use these exact standalone commands configured in VS Code and [`terminal-enforcer`](../../terminal-enforcer/SKILL.md) (relative filenames only):
+  - `pdflatex -no-shell-escape -interaction=nonstopmode <filename>.tex` (or `-interaction=batchmode`)
+  - `latexmk -norc -pdf -interaction=nonstopmode <filename>.tex` (optionally `-g` before `-pdf`, or `-interaction=batchmode`)
+  - `biber <stem>` or `bibtex <stem>`
 
 ## 2. Mathematical Notation in Section & Heading Titles (`\texorpdfstring`)
 

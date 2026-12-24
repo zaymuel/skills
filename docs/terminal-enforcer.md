@@ -31,7 +31,7 @@ A targeted allowlist of bounded, non-destructive commands speeds up daily develo
 ```mermaid
 flowchart TD
     A["Proposed Terminal Command"] --> B{"Contains Python execution?"}
-    B -->|"Yes"| C["Require Explicit User Approval<br/>(python -c limited to 1-2 trivial lines;<br/>longer scripts go to Python-drafts/)"]
+    B -->|"Yes"| C["Require Explicit User Approval<br/>(python -c limited to 1-2 trivial lines;<br/>longer scripts go to drafts/)"]
     B -->|"No"| D{"Mixes Git + PowerShell,<br/>uses ; / && / || / > / $(),<br/>or destructive cmdlet?"}
     D -->|"Yes"| E["BLOCK Auto-Execution<br/>(Split into standalone parallel calls<br/>or require manual Ask prompt)"]
     D -->|"No"| F{"Every segment in<br/>read-only allowlist?"}
@@ -41,7 +41,7 @@ flowchart TD
 
 * 🔀 **Strict Tool Separation (No Mixing Git and PowerShell)**: Agents must never combine `git` commands and PowerShell cmdlets on the same command line, whether via pipes (`|`) or command separators (`;`, `&&`, `||`). Independent checks must be issued as separate standalone `run_command` tool calls (run in parallel when batching) or handled with native IDE file tools.
 * 🚫 **No Unquoted Subqueries or Redirection**: Prohibits unquoted parenthesized property wrappers (`(Get-Content README.md | Measure-Object -Line).Lines`), subexpressions (`$()`, `@()`, `()`), and output redirection (`>`, `>>`, `<`) in auto-executed commands.
-* 🐍 **Gated & Bounded Python Execution**: Every Python execution requires explicit user authorization. Inline `python -c "..."` is strictly limited to 1 to 2 trivial lines; anything more complex must be written to `Python-drafts/` and invoked via `python "Python-drafts/<script>.py"`, while official workflows use canonical entry points (`python main.py ...`, `python scripts/<script>.py ...`) without throwaway wrappers.
+* 🐍 **Gated & Bounded Python Execution**: Every Python execution requires explicit user authorization. Inline `python -c "..."` is strictly limited to 1 to 2 trivial lines; anything more complex must be written to `drafts/` and invoked via `python "drafts/<script>.py"`, while official workflows use canonical entry points (`python main.py ...`, `python scripts/<script>.py ...`) without throwaway wrappers.
 * 🔐 **All-Stage Whitelist Gate**: If any segment in a pipeline or chained command contains an unlisted, state-modifying, or destructive cmdlet (`Remove-Item`, `Set-Content`, `Out-File`, `Move-Item`, `New-Item`, `Copy-Item`, `Rename-Item`, `Invoke-Expression`, `ForEach-Object`), the entire command line is blocked from automatic execution.
 
 ---
@@ -52,4 +52,4 @@ flowchart TD
 
 1. **Deterministic Permission Evaluation**: Runtime permission evaluators validate commands against anchored regular expressions. Allowing arbitrary `;`, `&&`, `||`, or cross-binary `git | PowerShell` pipelines forces regexes to parse nested shell grammars, opening injection vectors where a safe command masks an unapproved flag or subexpression.
 2. **Parallel Tool Calls Preserve Velocity Without Shell Chaining**: Modern agent harnesses support invoking multiple standalone `run_command` tool calls in parallel within a single turn. Separating `git status` and `Get-ChildItem` into parallel tool calls achieves the exact same single-turn latency without violating command-line isolation.
-3. **Auditability of Multi-Line Python (`Python-drafts/`)**: Packing multi-line data mutations or file probes into inline `python -c "..."` strings bypasses file-level diff review and clutters terminal history. Restricting `python -c` to 1-2 trivial lines forces complex logic into sequential draft scripts (`Python-drafts/01_<topic>.py`) where the user can inspect and authorize the exact file before execution.
+3. **Auditability of Multi-Line Python (`drafts/`)**: Packing multi-line data mutations or file probes into inline `python -c "..."` strings bypasses file-level diff review and clutters terminal history. Restricting `python -c` to 1-2 trivial lines forces complex logic into sequential draft scripts (`drafts/01_<topic>.py`) where the user can inspect and authorize the exact file before execution.

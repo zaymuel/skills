@@ -49,7 +49,7 @@ Scan existing rows in `docs/agents/errors.md`:
 
 - **Recurrence**: Do $\ge 2$ incidents share the same category or failure mode?
 - **Severity**: Is this a high-impact silent failure (data corruption, destructive overwrite, or an explicitly reported repeat mistake)?
-- **Abstraction**: Convert a concrete symptom (e.g., _"forgot `sys.path` in `Python-drafts/05.py`"_) into a concrete, reusable engineering check (_"Verify runtime import/working-directory assumptions or package layout before executing subfolder scripts"_) rather than a brittle one-off patch or vague platitude.
+- **Abstraction**: Convert a concrete symptom (e.g., _"forgot `sys.path` in `drafts/05.py`"_) into a concrete, reusable engineering check (_"Verify runtime import/working-directory assumptions or package layout before executing subfolder scripts"_) rather than a brittle one-off patch or vague platitude.
 
 ### Step 3: Verification Gate & User-Approved Distillation
 

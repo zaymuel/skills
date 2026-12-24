@@ -19,10 +19,10 @@ This skill activates at the start of any coding, scripting, debugging, refactori
 
 ### 1. Workspace Quarantine & Directory Hygiene
 
-All temporary scripts, probes, and scratch explorations are strictly quarantined inside `python-drafts/` (or `<language>-drafts/`) to keep the project root clean:
+All temporary scripts, probes, and scratch explorations across all languages are strictly quarantined inside `drafts/` to keep the project root clean:
 
 * 📁 **Clean Root Layout**: Reserves the project root strictly for permanent repository files (`README.md`, `requirements.txt`, `pyproject.toml`, tracked configs), while placing production modules in `scripts/` (or `src/`) and formal test suites in `tests/`.
-* 🔢 **Sequential Single-File Drafts**: Exploratory scripts follow sequential naming (`01_<topic>.py`, `02_<topic>.py`) and are edited in place across iterations without spawning duplicate variants (`01a_`, `_v2`, `_backup`), preserving clean diffs and saving tokens.
+* 🔢 **Sequential Single-File Drafts**: Exploratory scripts follow sequential naming (`01_<topic>.<ext>`, `02_<topic>.<ext>`) and are edited in place across iterations without spawning duplicate variants (`01a_`, `_v2`, `_backup`), preserving clean diffs and saving tokens.
 * 🧹 **Ephemeral Handoff Cleanup**: Treats handoff transfer files (`handoff-*.md`) as temporary artifacts and asks the user for confirmation before removing them once merged into canonical documentation or code.
 * 🚧 **Workspace Confinement**: Agents write, compile, and execute code exclusively inside the active project working directory, never in `/tmp`, `%TEMP%`, or hidden agent state folders.
 
@@ -59,7 +59,7 @@ All temporary scripts, probes, and scratch explorations are strictly quarantined
 *Why keep the project root strictly clean while quarantining exploratory scripts into single sequential files (`01_<topic>.py`) edited in place?*
 
 1. **Keeping the Project Root Navigable**: Reserving the root strictly for permanent repository files (`README.md`, `pyproject.toml`, tracked configs) prevents throwaway probes from cluttering directory listings, risking accidental Git commits, or confusing automated tooling.
-2. **Preventing Draft Proliferation and Token Bloat**: Without single-file discipline inside `python-drafts/`, agents frequently spawn `01a_test.py`, `01_test_v2.py`, and `01_test_backup.py` across debugging iterations. Editing `01_<topic>.py` in place preserves a linear Git/editor diff history, keeps scratch work organized by topic, and avoids re-reading redundant script variants into the context window.
+2. **Preventing Draft Proliferation and Token Bloat**: Without single-file discipline inside `drafts/`, agents frequently spawn `01a_test.py`, `01_test_v2.py`, and `01_test_backup.py` across debugging iterations. Editing `01_<topic>.<ext>` in place preserves a linear Git/editor diff history, keeps scratch work organized by topic, and avoids re-reading redundant script variants into the context window.
 
 ### Privacy via Path Anonymization and Local Git Excludes
 
