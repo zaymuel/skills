@@ -17,7 +17,7 @@ Activate this skill at the start of any software engineering, scripting, debuggi
 ## Core Directives
 
 1. **DIRECTORY STRUCTURE & DRAFT QUARANTINE**
-    - Reserve the project root strictly for permanent repository files (`README.md`, `requirements.txt`, `pyproject.toml`, tracked configs).
+    - Reserve the project root strictly for permanent repository files (`README.md`, `HELPERS.md` per [`code-maintainability-formatter`](../code-maintainability-formatter/SKILL.md), `requirements.txt`, `pyproject.toml`, tracked configs).
     - Place production modules in `scripts/` and formal test suites in `tests/`.
     - Quarantine all temporary scripts, scratch probes, debugging snippets, and ad-hoc runners inside `drafts/` (creating the directory if absent). Never place temporary files in the project root.
     - **Sequential Draft Naming (One File Per Topic)**: Name exploratory scripts sequentially in `drafts/` (`01_<topic>.<ext>`, `02_<topic>.<ext>`), inspecting the directory first to determine the next integer prefix. Edit each topic's file in place across iterations (never spawn duplicate variants such as `01a_`, `_v2`, or `_backup`) to preserve clean diffs and save tokens, incrementing the prefix only for a new topic.
@@ -42,7 +42,7 @@ Activate this skill at the start of any software engineering, scripting, debuggi
 
 5. **CHANGE-GROUPED REPORTING & COMMIT MESSAGE SUGGESTION**
     - When reporting created or modified files in chat, provide:
-        - **Suggested Git Commit Message**: A concise, ready-to-use commit subject line (and optional brief body when multiple logical changes were made) for manual staging/committing.
+        - **Suggested Git Commit Message**: One-line commit subject only (no body).
         - **Changes Grouped by Logical Change**: Organize affected files by *what changed* rather than listing every file with separate per-file summaries:
             - **Level 1 (`*`):** Short title of the logical change or category (e.g., `Fix the inbound/outbound separation in GTFS`, `Use per-stop int offsets + kinematic model`).
             - **Level 2 (`  *`, 2-space indented):** Clickable Markdown links to all files touched by that change (including `#L<start>-L<end>` line ranges for edited files). A file may appear under multiple logical changes when it participates in more than one change.
